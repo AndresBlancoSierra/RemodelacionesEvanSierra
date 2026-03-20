@@ -45,14 +45,12 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
               className="relative"
             >
-              <div className="relative w-36 h-12 md:w-44 md:h-14">
+              <div className="relative w-10 h-10 md:w-12 md:h-12">
                 <Image
-                  src="/images/logoPrincipal.png"
+                  src="/images/logopequeno.png"
                   alt="Van Sierra"
                   fill
-                  className={`object-contain transition-all duration-300 ${
-                    isScrolled ? 'brightness-0' : 'brightness-0 invert'
-                  }`}
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -76,9 +74,11 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden lg:flex items-center gap-4">
+<div className="hidden lg:flex items-center gap-4">
             <motion.a
-              href="tel:+525512345678"
+              href="https://wa.me/50765451422?text=Hola,%20me%20interesa%20información%20sobre%20sus%20servicios"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full border transition-all duration-300 ${

@@ -175,7 +175,7 @@ export const faqs = [
 export const contactInfo = {
   phone: '+507 6545-1422',
   whatsapp: '50765451422',
-  email: 'contacto@vansierra.com',
-  address: 'Av. Presidente Masaryk 123, Polanco, CDMX',
-  schedule: 'Lun - Vie: 9:00 - 18:00, Sáb: 10:00 - 14:00',
+  email: 'miguelsierra83@icloud.com',
+  address: 'Calle W, Panama City, Provincia de Panama, Panama',
+  schedule: 'Lun - Vie: 9:00 - 18:00, Sab: 10:00 - 14:00',
 };

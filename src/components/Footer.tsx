@@ -111,18 +111,18 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold-500 mt-1 flex-shrink-0" />
-                <span className="text-marble-400">Av. Presidente Masaryk 123, Polanco, CDMX</span>
+                <span className="text-marble-400">Calle W, Panama City, Panama</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-gold-500 flex-shrink-0" />
-                <a href="tel:+525512345678" className="text-marble-400 hover:text-gold-400 transition-colors">
-                  +52 55 1234 5678
+                <a href="tel:+50765451422" className="text-marble-400 hover:text-gold-400 transition-colors">
+                  +507 6545-1422
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-gold-500 flex-shrink-0" />
-                <a href="mailto:contacto@vansierra.com" className="text-marble-400 hover:text-gold-400 transition-colors">
-                  contacto@vansierra.com
+                <a href="mailto:miguelsierra83@icloud.com" className="text-marble-400 hover:text-gold-400 transition-colors">
+                  miguelsierra83@icloud.com
                 </a>
               </li>
             </ul>

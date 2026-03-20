@@ -89,17 +89,20 @@ export default function Hero() {
           >
             <div className="gold-line w-0 h-px bg-gradient-to-r from-gold-400 to-gold-600" />
             <span className="text-gold-400 text-sm tracking-[0.3em] uppercase font-medium">
-              Premium Remodelations
+              remodelaciones de lujo
             </span>
           </motion.div>
 
-          <div className="hero-content">
-            <h1 className="font-display text-7xl md:text-8xl lg:text-9xl text-white leading-[0.9] mb-6 tracking-wide">
-              Transformamos espacios en{' '}
-              <span className="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent">
-                obras de arte
-              </span>
-            </h1>
+          <div className="hero-content mb-8">
+            <div className="relative w-full max-w-xl h-48 md:h-64 lg:h-80">
+              <Image
+                src="/images/logogrande.png"
+                alt="Van Sierra"
+                fill
+                className="object-contain object-left"
+                priority
+              />
+            </div>
           </div>
 
           <div className="hero-content">
