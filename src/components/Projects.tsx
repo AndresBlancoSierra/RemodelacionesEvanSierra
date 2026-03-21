@@ -3,17 +3,16 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { projects } from '@/data/content';
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
-  const [showBefore, setShowBefore] = useState<Record<number, boolean>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const openModal = (index: number) => {
     setActiveProject(index);
-    setCurrentIndex(0);
+    setCurrentIndex(index);
   };
 
   const closeModal = () => {
@@ -21,24 +20,13 @@ export default function Projects() {
   };
 
   const nextProject = () => {
-    setActiveProject((prev) => 
-      prev !== null ? (prev + 1) % projects.length : null
-    );
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
+    const next = (currentIndex + 1) % projects.length;
+    setCurrentIndex(next);
   };
 
   const prevProject = () => {
-    setActiveProject((prev) => 
-      prev !== null ? (prev - 1 + projects.length) % projects.length : null
-    );
-    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
-  const toggleBeforeAfter = (projectId: number) => {
-    setShowBefore((prev) => ({
-      ...prev,
-      [projectId]: !prev[projectId],
-    }));
+    const prev = (currentIndex - 1 + projects.length) % projects.length;
+    setCurrentIndex(prev);
   };
 
   return (
@@ -77,8 +65,8 @@ export default function Projects() {
             >
               <div className="relative overflow-hidden rounded-2xl aspect-[4/3]">
                 <Image
-                  src={showBefore[project.id] ? project.before : project.after}
-                  alt={`${project.title} - ${showBefore[project.id] ? 'Antes' : 'Después'}`}
+                  src={`/images/imagen${project.id}.png`}
+                  alt={project.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -90,22 +78,9 @@ export default function Projects() {
                   </span>
                 </div>
 
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleBeforeAfter(project.id);
-                  }}
-                  className="absolute bottom-4 left-4 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full 
-                             text-xs font-medium text-marble-800 hover:bg-white transition-colors
-                             flex items-center gap-2"
-                >
-                  <span className="w-2 h-2 rounded-full bg-gold-500" />
-                  {showBefore[project.id] ? 'Ver Después' : 'Ver Antes'}
-                </button>
-
-                <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div className="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center">
-                    <span className="text-white text-lg">→</span>
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-marble-900/20">
+                  <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center backdrop-blur-sm">
+                    <Maximize2 size={20} className="text-marble-900" />
                   </div>
                 </div>
               </div>
@@ -170,24 +145,24 @@ export default function Projects() {
               <div className="grid md:grid-cols-2">
                 <div className="relative aspect-square md:aspect-auto">
                   <Image
-                    src={projects[activeProject].after}
-                    alt={projects[activeProject].title}
+                    src={`/images/imagen${projects[currentIndex].id}.png`}
+                    alt={projects[currentIndex].title}
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div className="p-8 md:p-12 flex flex-col justify-center">
                   <span className="text-gold-600 text-sm tracking-wider uppercase font-medium">
-                    {projects[activeProject].category}
+                    {projects[currentIndex].category}
                   </span>
                   <h3 className="font-serif text-3xl font-medium text-marble-900 mt-2 mb-4">
-                    {projects[activeProject].title}
+                    {projects[currentIndex].title}
                   </h3>
                   <p className="text-marble-500 mb-2">
-                    📍 {projects[activeProject].location}
+                    📍 {projects[currentIndex].location}
                   </p>
                   <p className="text-marble-600 leading-relaxed mb-8">
-                    {projects[activeProject].description}
+                    {projects[currentIndex].description}
                   </p>
                   <a
                     href="#contacto"

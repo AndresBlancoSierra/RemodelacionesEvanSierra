@@ -1,122 +1,57 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
-import gsap from 'gsap';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-content', {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out',
-        stagger: 0.15,
-        delay: 0.3,
-      });
-
-      gsap.from('.hero-image', {
-        scale: 1.1,
-        duration: 1.8,
-        ease: 'power3.out',
-        delay: 0.5,
-      });
-
-      const tl = gsap.timeline({ delay: 1.5 });
-      tl.to('.gold-line', {
-        width: '80px',
-        duration: 0.8,
-        ease: 'power2.out',
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-marble-900 via-marble-800 to-marble-900">
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80"
-            alt="Interior luxury"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-marble-900/95 via-marble-900/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-marble-900/50 via-transparent to-transparent" />
+    <section className="relative min-h-screen flex items-center justify-center bg-marble-900 overflow-hidden">
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gold-600/5 rounded-full blur-3xl" />
       </div>
 
-      <motion.div 
-        ref={imageRef}
-        style={{ y, opacity }}
-        className="hero-image absolute right-0 top-0 w-full lg:w-1/2 h-full"
-      >
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80"
-            alt="Luxury marble interior"
-            fill
-            className="object-cover object-left"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-marble-900/30" />
-        </div>
-      </motion.div>
-
-      <div className="container-elegant relative z-10 pt-32 pb-20">
-        <div className="max-w-3xl">
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center gap-4 mb-8"
+      <div className="container-elegant relative z-10 py-20">
+        <div className="flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+            className="relative w-80 h-52 md:w-96 md:h-60 lg:w-[500px] lg:h-72 mb-12"
           >
-            <div className="gold-line w-0 h-px bg-gradient-to-r from-gold-400 to-gold-600" />
-            <span className="text-gold-400 text-sm tracking-[0.3em] uppercase font-medium">
-              remodelaciones de lujo
-            </span>
+            <Image
+              src="/images/logoPrincipal2.png"
+              alt="Van Sierra"
+              fill
+              className="object-contain"
+              priority
+            />
           </motion.div>
 
-          <div className="hero-content mb-8">
-            <div className="relative w-full max-w-xl h-48 md:h-64 lg:h-80">
-              <Image
-                src="/images/logogrande.png"
-                alt="Van Sierra"
-                fill
-                className="object-contain object-left"
-                priority
-              />
-            </div>
-          </div>
-
-          <div className="hero-content">
-            <p className="text-marble-300 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
-              Remodelaciones premium con acabados tipo mármol italiano. 
-              Diseño elegante, ejecución impecable y atención obsesiva al detalle.
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="max-w-2xl mb-12"
+          >
+            <p className="text-marble-300 text-lg md:text-xl leading-relaxed">
+              Remodelaciones premium con acabados de lujo. 
+              <br className="hidden md:block" />
+              Ejecución impecable y atención obsesiva al detalle.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="hero-content flex flex-wrap gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="flex flex-wrap justify-center gap-4 mb-16"
+          >
             <motion.a
               href="#contacto"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 
                          text-white font-medium rounded-full shadow-gold hover:shadow-gold-lg 
                          transition-all duration-300 group"
@@ -127,22 +62,20 @@ export default function Hero() {
 
             <motion.a
               href="#proyectos"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-3 px-8 py-4 border-2 border-white/20 text-white 
-                         font-medium rounded-full hover:border-gold-400 hover:bg-gold-500/10 
-                         transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-3 px-8 py-4 border-2 border-gold-500/50 text-gold-400 
+                         font-medium rounded-full hover:bg-gold-500/10 transition-all duration-300"
             >
               Ver Proyectos
-              <Play size={16} className="text-gold-400" />
             </motion.a>
-          </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-            className="mt-16 grid grid-cols-3 gap-8 max-w-md"
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="flex justify-center gap-12 md:gap-20"
           >
             {[
               { value: '500+', label: 'Proyectos' },
@@ -150,10 +83,12 @@ export default function Hero() {
               { value: '100%', label: 'Garantía' },
             ].map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-semibold text-gold-400">
+                <div className="text-3xl md:text-4xl font-serif text-gold-400 tracking-wide">
                   {stat.value}
                 </div>
-                <div className="text-marble-400 text-sm mt-1">{stat.label}</div>
+                <div className="text-marble-400 text-xs mt-2 tracking-widest uppercase">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </motion.div>
@@ -163,19 +98,16 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+        transition={{ delay: 1, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-2"
+          className="flex flex-col items-center gap-2"
         >
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-1 h-2 bg-gold-400 rounded-full"
-          />
+          <span className="text-marble-500 text-xs tracking-widest uppercase">Scroll</span>
+          <div className="w-px h-8 bg-gradient-to-b from-gold-500 to-transparent" />
         </motion.div>
       </motion.div>
     </section>
