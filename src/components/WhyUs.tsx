@@ -26,7 +26,7 @@ export default function WhyUs() {
             <div className="divider-gold mb-8" />
             
             <p className="text-marble-600 text-lg leading-relaxed mb-8">
-              En Van Sierra no solo remodelamos espacios; creamos experiencias. 
+              En Evan Sierra no solo remodelamos espacios; creamos experiencias. 
               Cada proyecto es una oportunidad para demostrar nuestro compromiso 
               con la excelencia y la atención obsesiva al detalle.
             </p>

@@ -21,11 +21,11 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Remodelaciones Van Sierra | Premium Marble Finishes & Elegant Renovations',
+  title: 'Remodelaciones Evan Sierra | Premium Marble Finishes & Elegant Renovations',
   description: 'Transformamos espacios en obras de arte. Remodelaciones premium con acabados tipo mármol y estética elegante. Diseño, ejecución y supervisión profesional.',
-  keywords: 'remodelaciones, mármol, acabados premium, diseño interior, renovation, Van Sierra',
+  keywords: 'remodelaciones, mármol, acabados premium, diseño interior, renovation, Evan Sierra',
   openGraph: {
-    title: 'Remodelaciones Van Sierra | Premium Marble Finishes',
+    title: 'Remodelaciones Evan Sierra | Premium Marble Finishes',
     description: 'Transformamos espacios en obras de arte con acabados tipo mármol',
     type: 'website',
   },

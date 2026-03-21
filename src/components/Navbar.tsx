@@ -48,7 +48,7 @@ export default function Navbar() {
               <div className="relative w-10 h-10 md:w-12 md:h-12">
                 <Image
                   src="/images/logopequeno.png"
-                  alt="Van Sierra"
+                  alt="Evan Sierra"
                   fill
                   className="object-contain"
                   priority

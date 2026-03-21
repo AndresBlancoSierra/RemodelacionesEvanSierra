@@ -22,7 +22,7 @@ export default function Hero() {
           >
             <Image
               src="/images/logoPrincipal2.png"
-              alt="Van Sierra"
+              alt="Evan Sierra"
               fill
               className="object-contain"
               priority
@@ -36,9 +36,9 @@ export default function Hero() {
             className="max-w-2xl mb-12"
           >
             <p className="text-marble-300 text-lg md:text-xl leading-relaxed">
-              Remodelaciones premium con acabados de lujo. 
+              Remodelaciones premium con acabados de lujo.  
               <br className="hidden md:block" />
-              Ejecución impecable y atención obsesiva al detalle.
+               Ejecución impecable y atención obsesiva al detalle.
             </p>
           </motion.div>
 
@@ -80,7 +80,7 @@ export default function Hero() {
             {[
               { value: '500+', label: 'Proyectos' },
               { value: '15+', label: 'Años' },
-              { value: '100%', label: 'Garantía' },
+              { value: '100%', label: 'Calidad' },
             ].map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-3xl md:text-4xl font-serif text-gold-400 tracking-wide">

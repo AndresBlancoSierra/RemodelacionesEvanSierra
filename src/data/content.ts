@@ -20,13 +20,6 @@ export const services = [
     icon: 'Lightbulb',
     features: ['LED embutido', 'Luces decorativas', 'Domótica'],
   },
-  {
-    id: 4,
-    title: 'Diseño Interior',
-    description: 'Proyectos ejecutivos con renderizado 3D para visualizar tu espacio antes de ejecutarlo.',
-    icon: 'Palette',
-    features: ['Renderizados 3D', 'Planos ejecutivos', 'Moodboards'],
-  },
 ];
 
 export const projects = [
@@ -93,7 +86,7 @@ export const processSteps = [
   {
     step: 2,
     title: 'Diseño y Propuesta',
-    description: 'Creamos renderizados 3D y presupuesto detallado.',
+    description: 'Creamos idea y presupuesto detallado.',
     icon: 'PenTool',
   },
   {
@@ -115,7 +108,7 @@ export const testimonials = [
     id: 1,
     name: 'María Elena González',
     role: 'CEO, Grupo Empresarial GE',
-    content: 'Van Sierra transformó nuestras oficinas en un espacio que refleja nuestra filosofía empresarial. El acabado en mármol es impecable.',
+    content: 'Evan Sierra transformó nuestras oficinas en un espacio que refleja nuestra filosofía empresarial. El acabado en mármol es impecable.',
     rating: 5,
     image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80',
   },
@@ -123,7 +116,7 @@ export const testimonials = [
     id: 2,
     name: 'Carlos Hernández',
     role: 'Arquitecto, Studio CH',
-    content: 'Como profesional del diseño, soy exigente con los acabados. Van Sierra supera mis expectativas constantemente.',
+    content: 'Como profesional del diseño, soy exigente con los acabados. Evan Sierra supera mis expectativas constantemente.',
     rating: 5,
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80',
   },
@@ -141,18 +134,6 @@ export const faqs = [
   {
     question: '¿Cuál es el tiempo promedio de una remodelación?',
     answer: 'El tiempo varía según la complejidad del proyecto. Una remodelación parcial puede tomar de 2 a 4 semanas, mientras que una remodelacion integral puede extenderse de 2 a 4 meses. Siempre proporcionamos un cronograma detallado antes de iniciar.',
-  },
-  {
-    question: '¿Trabajan con mármol importado?',
-    answer: 'Sí, trabajamos con mármol italiano (Calacatta, Statuario), español (Crema Marfil) y mármoles nacionales de primera calidad. Tenemos alianzas con proveedores internacionales para garantizar los mejores materiales.',
-  },
-  {
-    question: '¿Incluyen diseño interior en el servicio?',
-    answer: 'Sí, todos nuestros proyectos incluyen diseño ejecutivo con renderizados 3D para que puedas visualizar el resultado final antes de ejecutar. Esto nos permite hacer ajustes sin costos adicionales durante la planeación.',
-  },
-  {
-    question: '¿Cuál es la política de garantía?',
-    answer: 'Ofrecemos 5 años de garantía en mano de obra y 2 años en materiales. Our team handles any issue that arises during this period at no additional cost.',
   },
   {
     question: '¿Cómo es el proceso de pago?',

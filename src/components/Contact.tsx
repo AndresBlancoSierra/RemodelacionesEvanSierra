@@ -295,7 +295,7 @@ export default function Contact() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación Van Sierra"
+                title="Ubicación Evan Sierra"
               />
             </div>
           </motion.div>

@@ -22,7 +22,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-marble-900 to-marble-950 text-white">
+    <footer className="bg-gradient-to-b from-marble-900 to-black text-white">
       <div className="container-elegant section-padding">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           <motion.div
@@ -36,12 +36,12 @@ export default function Footer() {
               <div className="relative w-20 h-20 mb-3">
                 <Image
                   src="/images/logoPequeno.png"
-                  alt="Van Sierra Logo"
+                  alt="Evan Sierra Logo"
                   fill
                   className="object-contain"
                 />
               </div>
-              <h3 className="font-display text-2xl font-semibold mb-1">Van Sierra</h3>
+              <h3 className="font-display text-2xl font-semibold mb-1">Evan Sierra</h3>
               <span className="text-gold-500 text-xs tracking-widest uppercase">Remodelaciones</span>
             </div>
             <p className="text-marble-400 mb-6 leading-relaxed">
@@ -138,7 +138,7 @@ export default function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-marble-500 text-sm text-center md:text-left">
-              © 2024 Remodelaciones Van Sierra. Todos los derechos reservados.
+              © 2024 Remodelaciones Evan Sierra. Todos los derechos reservados.
             </p>
             <div className="flex gap-6 text-sm">
               <a href="#" className="text-marble-500 hover:text-gold-400 transition-colors">Política de Privacidad</a>
